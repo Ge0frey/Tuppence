@@ -1,0 +1,42 @@
+{
+  "wall": "CAALE76KDCOJB4HPGLHX43JEONDGCIFTTVJ4GDQ3W4QGWWKCFMJURFUG",
+  "name": "Harbour Lane Canteen (USDC)",
+  "vendor": "GAE6GWZUVJK7LFDXQ7HBCPU4VDTHKXUJ2THNKDKI63H6AQMYV4FLKR6L",
+  "donor": "GDXZHZ2STOBLD77ND2E5X35KP52QEPQ4LFNROISYTDODCBWD25BMGPBK",
+  "createdTx": "5c4e27f24f625aed3f707b72762794b2eead1f72a3782616a491a5fc3fb621f5",
+  "trustTxs": [
+    "809fabd7530572ce767c33b2ebb80c2693c6093f45f27ae5a2769c14a7ea7566",
+    "ba99e0ac1243a9ac4ee9ccfdf3dbecafa9955bbcb4e71405b2d7aea8fd322c1e"
+  ],
+  "buyTxs": [
+    "5798f00c03a448715cc301d6cad07c17a18e3f5cd42fe946679e9a2f5ed5d16c"
+  ],
+  "fundings": [
+    {
+      "id": 1,
+      "meals": 3,
+      "name": "Mei",
+      "note": "Paid in USDC.",
+      "firstSlot": 1,
+      "tx": "f60b23290294ccb7c71000db0305a998bf3117df7f45238228a166da59901ac7"
+    },
+    {
+      "id": 2,
+      "meals": 2,
+      "name": "",
+      "note": "",
+      "firstSlot": 4,
+      "tx": "f6998430e732da3ddca104216578338541e3b2babd851e61413b2ca494af10ae"
+    }
+  ],
+  "redemptions": [
+    {
+      "slot": 1,
+      "tx": "0fa3195593886963c347748ddf51789f4ddbc21760aa3437a1d46050aa878c88"
+    },
+    {
+      "slot": 4,
+      "tx": "c914424b168856f31e3e91fc5fec9e49bde97c0c048372da26d86cbd6abb2df8"
+    }
+  ]
+}

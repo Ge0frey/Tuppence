@@ -1,0 +1,48 @@
+{
+  "network": "testnet",
+  "pass": true,
+  "wasm": {
+    "wallV1": "37ec49867ac814695160cbe75a03e21646b201ebb1ad1b02d4624ee80669a0fe",
+    "wallV2": "a630e50e61974acae4c3be9f69d60778e5f4ad33a948fd226122adcafc8052f8",
+    "factory": "e7abe9826b34603d63fcfc7f32e2232bc5abcc1c2d2ce859dfc5df7ceccfd4cc",
+    "token": "b8baaec081b6933e5d6f1d688a6b7a2c778160fdb62795a4cf44476717527da7"
+  },
+  "token": {
+    "id": "CCMM6A2LZUF2FKN3PDPUOP63ACISUALG3FYJL2OLEUSUCYPPPJLFLRKO",
+    "tx": "fd40b76cbe72181562c251c1ef28b42a65931c5f5fed9ca4e8844fcfb3b9e3f0",
+    "link": "https://stellar.expert/explorer/testnet/contract/CCMM6A2LZUF2FKN3PDPUOP63ACISUALG3FYJL2OLEUSUCYPPPJLFLRKO"
+  },
+  "factory": {
+    "id": "CBVT7RZNIYUMMWMALTZK7FYTYH7UMJS2DPXWHJP7BNKRQBXRMJDA6EIY",
+    "tx": "d86314b75cf4419f61246f5e4c7c6173971d876cd156cce53c820eea2d773107",
+    "link": "https://stellar.expert/explorer/testnet/contract/CBVT7RZNIYUMMWMALTZK7FYTYH7UMJS2DPXWHJP7BNKRQBXRMJDA6EIY",
+    "wallRefHash": "a630e50e61974acae4c3be9f69d60778e5f4ad33a948fd226122adcafc8052f8"
+  },
+  "walls": [
+    {
+      "id": "CDXW22HBDTPJQOV2K7LC3J3FQ7366WX5FXSLFIMY76WPAVRHU5H4JFEJ",
+      "tx": "b0dd5d92fdb8071c15821e4b6da214483a7a9eacf7e7f1c119ece0edb69a3612",
+      "vendor": "GCOMNXEPCUJP5E33EA6BD3S6JS4WZMT34E6MJXWKVQPIATSPKO3VFB6P",
+      "name": "Fleet proof 1",
+      "link": "https://stellar.expert/explorer/testnet/contract/CDXW22HBDTPJQOV2K7LC3J3FQ7366WX5FXSLFIMY76WPAVRHU5H4JFEJ",
+      "txLink": "https://stellar.expert/explorer/testnet/tx/b0dd5d92fdb8071c15821e4b6da214483a7a9eacf7e7f1c119ece0edb69a3612",
+      "versionBefore": 1,
+      "versionAfter": 2
+    },
+    {
+      "id": "CDXMH3ILAJXQVMKIFIFCZERJBNRHJWVNXKEEDZQ46H5JUEZWY3UV5BHZ",
+      "tx": "a8f6be472d8923b750ab486923ed3499cede25d480cfbd74d00af62fa966c8a6",
+      "vendor": "GA7BG7LVOERL7G3PDES6EE7WITX2FXTGIN74HVDGBXAGR2C6SPES4BRJ",
+      "name": "Fleet proof 2",
+      "link": "https://stellar.expert/explorer/testnet/contract/CDXMH3ILAJXQVMKIFIFCZERJBNRHJWVNXKEEDZQ46H5JUEZWY3UV5BHZ",
+      "txLink": "https://stellar.expert/explorer/testnet/tx/a8f6be472d8923b750ab486923ed3499cede25d480cfbd74d00af62fa966c8a6",
+      "versionBefore": 1,
+      "versionAfter": 2
+    }
+  ],
+  "upgrade": {
+    "tx": "ba833a93cb0fb3c90b39854b539515bdd0f30678444a1149831fa35e36eed6d0",
+    "link": "https://stellar.expert/explorer/testnet/tx/ba833a93cb0fb3c90b39854b539515bdd0f30678444a1149831fa35e36eed6d0"
+  },
+  "at": "2026-12-20T01:25:56.757Z"
+}

@@ -1,0 +1,245 @@
+{
+  "wall": "CAZQKIMGEE5C6CQAMKN7ML725EKD2O2RTGMSXABAUSKRYTT2QK25IR6U",
+  "name": "Harbour Lane Canteen",
+  "vendor": "GDNY4ASTIPUWWDI77RGEVAYN2JR3XGKLKRUYGAB7RUR6PKKBFP7R3CHK",
+  "donor": "GC6UGOREZAS7OFWVDECHIGESRJFULCPLWJMXTMTCU6HIAVUBEPMOQM3E",
+  "price": 5,
+  "dailyCap": 40,
+  "expirySecs": 5184000,
+  "createdTx": "85541ff967adbee259181961c47e0a791a94f4525e5ac3fb546d65f3b6bc2262",
+  "faucetTxs": [
+    "f40386649dbdd439d140f6cb499f62b33691d710ad5ec79fb2219f24a94cc598",
+    "16838e82f17cd40ecce4e31d32a885d1f81081024b28c55314209670e2af1bca",
+    "ddacbdf77d132e8b6cec8016b4614ce692523a8ca90c3a2280c739223d417b20",
+    "f4a547f34024f6a5fef6892f5f95e768a1c8a4b02186e9f2b14a23afde84b7a2"
+  ],
+  "fundings": [
+    {
+      "id": 1,
+      "name": "Ana",
+      "note": "Enjoy, from Lisbon.",
+      "meals": 3,
+      "firstSlot": 1,
+      "tx": "cbc791119eecf41fb49192a41887cc4bc606fdfccb761f6a0b3e3a966ca11b49"
+    },
+    {
+      "id": 2,
+      "name": "Kofi",
+      "note": "Lunch is on me today.",
+      "meals": 5,
+      "firstSlot": 4,
+      "tx": "6e8d132c1ac43f5d5fd0f00a781ab450373fcb6a6f2829e1032ef4ba65d26614"
+    },
+    {
+      "id": 3,
+      "name": "",
+      "note": "",
+      "meals": 4,
+      "firstSlot": 9,
+      "tx": "2095d0279b245a35700cadf23b8baddf375762dc3fbf79371b845d526fd6abc5"
+    },
+    {
+      "id": 4,
+      "name": "Mei",
+      "note": "For whoever needs it most.",
+      "meals": 6,
+      "firstSlot": 13,
+      "tx": "10cec5a2383b129a4e111c88df25dc5fee1bfea8705c19ff9babe2dd3d946aed"
+    },
+    {
+      "id": 5,
+      "name": "Tom",
+      "note": "Have the soup, it’s great.",
+      "meals": 2,
+      "firstSlot": 19,
+      "tx": "b8997acb69afc8b78bd2ceba27d5ba1b538c640b5be7033165f6ab048e21055f"
+    },
+    {
+      "id": 6,
+      "name": "Priya",
+      "note": "From the night shift crew.",
+      "meals": 8,
+      "firstSlot": 21,
+      "tx": "171f45350d8eb78807df9b271abddfce727fab4d625a4ffc1e616c297775a9bd"
+    },
+    {
+      "id": 7,
+      "name": "",
+      "note": "Pass it on.",
+      "meals": 3,
+      "firstSlot": 29,
+      "tx": "1a32016fe428842fb251679cfc0164c5cbfcc222e71eea5c040ca13267d56f02"
+    },
+    {
+      "id": 8,
+      "name": "Lucas",
+      "note": "A good meal, on a good day.",
+      "meals": 10,
+      "firstSlot": 32,
+      "tx": "7589618cdfc9819d68ad393811c908b44eb85d5a70c4cce8fb2bcc8935e6fbae"
+    },
+    {
+      "id": 9,
+      "name": "Amara",
+      "note": "With love from Lagos.",
+      "meals": 5,
+      "firstSlot": 42,
+      "tx": "ad2c53662d402470098062420b114d263a8218bf52d6394279f5cc79b3266878"
+    },
+    {
+      "id": 10,
+      "name": "Jonas",
+      "note": "",
+      "meals": 4,
+      "firstSlot": 47,
+      "tx": "70f9f0f4e5b957d3115b39ea1ccb44250a2f5411b6c4a1b2396a71ae832aa291"
+    },
+    {
+      "id": 11,
+      "name": "Sofia",
+      "note": "Eat well, friend.",
+      "meals": 7,
+      "firstSlot": 51,
+      "tx": "0a6339badba85d076502221d131d776b83a83f4e49153eedad22f8f8d1855d97"
+    },
+    {
+      "id": 12,
+      "name": "",
+      "note": "",
+      "meals": 7,
+      "firstSlot": 58,
+      "tx": "92d070ea866fb0085287e74bc3ead0df3e34d351a8025583d38cade23bc5f6d9"
+    }
+  ],
+  "redemptions": [
+    {
+      "slot": 1,
+      "tx": "3beb7b211eae0dd9a091c375d885159e2197fe67de84ae48d383ba80c63f7404"
+    },
+    {
+      "slot": 3,
+      "tx": "0341d13637bc0eb8c931dad3963b1db97e197076c56974827869d6ac1beba73b"
+    },
+    {
+      "slot": 4,
+      "tx": "67174a9636a34b4b8ce9789767e7bf73dfa74bdd820adc764945dfeb3001218e"
+    },
+    {
+      "slot": 5,
+      "tx": "10abb8cd129dd23b58e67569e7d9ffff68b8cc3005f8d70e9f1922b4ae2478f4"
+    },
+    {
+      "slot": 7,
+      "tx": "2e5b037545d8dd081280a7558fe7875ef238b6d4ed930bdf4a9389c2efc8dcdb"
+    },
+    {
+      "slot": 9,
+      "tx": "16b4ee9a3d608fd6e47abf5997663fbb791c3a467a0a1e35e978d3aa00610821"
+    },
+    {
+      "slot": 10,
+      "tx": "bb2a5656918c7fcd97c2c943e853cf588e7995cd2bebf631375d6d56c05584bf"
+    },
+    {
+      "slot": 13,
+      "tx": "56267d547af37f32c4d51ff99f94e42fffb87bfaa5985b5e88ccd5bde8e0bf4c"
+    },
+    {
+      "slot": 14,
+      "tx": "e74f7817a1f687a33b3d2ea2bbe4eef1a607d647f818b7d75f1893c158c97b61"
+    },
+    {
+      "slot": 16,
+      "tx": "425eaf452baf8d20ad40f19cacd44bb106cc6e340692a8731f2a1e326ffeb843"
+    },
+    {
+      "slot": 19,
+      "tx": "942eb631c9d502c5b97e94be65de4fe2fdae3240c0d8e31eea5f7d0d3bfb51a5"
+    },
+    {
+      "slot": 21,
+      "tx": "adccbfbcbfcfa032ce8bc552787475ab4677ce1372d03c666c5a33735dde83ed"
+    },
+    {
+      "slot": 22,
+      "tx": "25e2a50e146dda1ec99a27dde6fde2c266dd2ec650ae880e7599fd321ec335fc"
+    },
+    {
+      "slot": 24,
+      "tx": "38555fc63e454b55b1667ff8eb544f848c2a3b371819a9563d059ca6bdb8d1d7"
+    },
+    {
+      "slot": 25,
+      "tx": "aa8a359963b35f6ac690f2a984cfe38c7299e62fae18bdf6ba61ac6745fef0fb"
+    },
+    {
+      "slot": 27,
+      "tx": "4e0ea81eae25a6e2ba76a2914d1f26c261ac04cbbfe2e5c79407c853d52732d5"
+    },
+    {
+      "slot": 30,
+      "tx": "1243b0726af3b427dfda09bf45e36c8309bbaa0e1626b01119d21d2ae6f0be68"
+    },
+    {
+      "slot": 32,
+      "tx": "3d849c52219d5a10ef6d888d557f61bc6977a73680cb9ef0d809dc179f4faea6"
+    },
+    {
+      "slot": 33,
+      "tx": "cf1e1f857b26bca0cc83aec3958c1012416d9a19b2c9c7c1a8eb567226d924bc"
+    },
+    {
+      "slot": 35,
+      "tx": "18728396cb1f5e731304787750380e9b7b91ea1d03ce2066f8d5f1a22f9ee132"
+    },
+    {
+      "slot": 36,
+      "tx": "baa88888a51e0851383812f1811673a39d5e5455c37462a9ad9449d45917781f"
+    },
+    {
+      "slot": 38,
+      "tx": "66c295a42a9c1823fd4434a0d0e1594686ae78ccd8862ba48feb52396adae3a7"
+    },
+    {
+      "slot": 41,
+      "tx": "b24b976a79630a45d3a815733920984f503f332c88391b7306b00e9dec3e6d70"
+    },
+    {
+      "slot": 42,
+      "tx": "8dc778ce32bd5dd006eb11e39de8e891f47e8f1f6e812c2a031b16bb7d8cf626"
+    },
+    {
+      "slot": 44,
+      "tx": "fd8a86ea623e7c783455704a657d36e3bb30d7ce507d6ed59ba3185a1b46af6f"
+    },
+    {
+      "slot": 47,
+      "tx": "16f96cc9c7c259f73bf2c1c0d5b62b2f54095d71c861cfeb296b987a65d0acb0"
+    },
+    {
+      "slot": 49,
+      "tx": "6f750512638047867dbd7e71ba27d7f1e20b6608dd539d414487decd4ecbc153"
+    },
+    {
+      "slot": 51,
+      "tx": "30d7775e1769e6b0ce5c5ef96ec1fe60c050c367d5c2338939b90eb5cbefb5b7"
+    },
+    {
+      "slot": 53,
+      "tx": "5371cdec5e07edd597ad933281e9078abe8a875fe4e2acca53df83bf1ebf9056"
+    },
+    {
+      "slot": 56,
+      "tx": "c8d5adf1d2a2b8973d3ca1e1f50a5d086ee3bdbd3dcae93b0aff022f4ce01d3f"
+    },
+    {
+      "slot": 58,
+      "tx": "8d012e677a20d4ec7f09b4a33de56061000f9dec923a34c18f4ce27494f9323f"
+    },
+    {
+      "slot": 61,
+      "tx": "e10344d1c1f817cf5883766b5f37b129039233ffee1b8dcef3ca41af5c16aba4"
+    }
+  ],
+  "seededAt": "2026-12-20T01:11:53.210Z"
+}

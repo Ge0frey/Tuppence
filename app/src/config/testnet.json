@@ -1,0 +1,21 @@
+{
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "friendbotUrl": "https://friendbot.stellar.org",
+  "explorerUrl": "https://stellar.expert/explorer/testnet",
+  "publicBaseUrl": "",
+  "factoryId": "CD42DS2JTDR4N4LMOUTCFKO6PY7FE52GSYZ3OYAR4ONRFFSQREXNW3S7",
+  "demoTokenId": "CBLYXW4CFVFETHDOBJEVPBYNLHMFK4OII3KVWWO52Y2FCSINQH4HYZ74",
+  "showcaseWalls": [
+    "CAZQKIMGEE5C6CQAMKN7ML725EKD2O2RTGMSXABAUSKRYTT2QK25IR6U"
+  ],
+  "usdcWall": "CAALE76KDCOJB4HPGLHX43JEONDGCIFTTVJ4GDQ3W4QGWWKCFMJURFUG",
+  "deployment": {
+    "at": "2026-12-20T00:11:13.826Z",
+    "admin": "GCT6PVXMPMXWBODQY4B755N5QU3IP57ZNW6UQB7W4NQAC7DRA2IFW7OC",
+    "factoryTx": "e25fc96b96a918874b0e233026049f5074a516ec1699a993e72e1d575f02c458",
+    "tokenTx": "c3391651dd9bd84c31ac72f02aa185023c6e69152ae9a9f8a7f3387253c8b65b",
+    "wallWasmHash": "37ec49867ac814695160cbe75a03e21646b201ebb1ad1b02d4624ee80669a0fe"
+  },
+  "usdcTokenId": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
+}
