@@ -4,7 +4,7 @@ A pay-it-forward meal wall as a printed poster of tear-off tabs: the vendor's sc
 
 Cafés already run pay-it-forward walls of prepaid meals, but paper notes stop scaling and shut out remote donors: Rosa's Fresh Pizza's post-it wall fed over 8,500 slices, then grew unreliable past 500 notes ([Square](https://squareup.com/us/en/the-bottom-line/reaching-customers/rosas-fresh-pizza-feeding-the-homeless-one-slice-at-a-time), [WHYY](https://whyy.org/articles/a-philadelphia-pizzeria-sparks-the-spirit-of-giving/)). In Tuppence each vendor's wall contract on Stellar holds donors' money, and each funded meal is a tab on a printed 64-slot poster, with a QR code and a typed code. The person eating hands over the paper tab (no phone, account or ID); the vendor's scan spends it once and pays the vendor, and the donor's live view shows the slot "redeemed today".
 
-**Built for** Stellar Hacks: Full Orbit (SDF, DoraHacks), overall ranking · **Try it:** `npm ci && npm run demo`, then open http://localhost:5173 · Runs on Stellar testnet; no keys or wallet needed.
+**Built for** Stellar Hacks: Full Orbit (SDF, DoraHacks), overall ranking · **Try it:** https://tuppenceapp.pages.dev, or locally `npm ci && npm run demo`, then open http://localhost:5173 · Runs on Stellar testnet; no keys or wallet needed.
 
 ## What works
 | Part | Status | Proof |
@@ -93,7 +93,7 @@ npm run demo        # http://localhost:5173
 ```
 No environment variables are needed (the testnet IDs are committed in `app/src/config/testnet.json`); `.env.example` lists optional overrides and the scripts' keys.
 
-Phone cameras need HTTPS; over plain HTTP, type the code under each tab's QR.
+Phone cameras need HTTPS, so on a phone use https://tuppenceapp.pages.dev; on a local run, type the code under each tab's QR. The live site is this repository's `app/dist`, built by Cloudflare Pages (`npm run build`, output `app/dist`).
 
 ## Tests
 ```bash
@@ -110,7 +110,7 @@ npm run test:e2e         # 8 Playwright tests on testnet: J1–J3, states, own w
 4. In the console, **Scan a tab**: scan tab 2 or type its code → **Redeem**: "Serve the meal."
 5. The donor window shows "Slot 2, redeemed today" with its transaction; scanning tab 2 again says "Don't serve."
 
-**If something fails:** type the tab's code; print [`docs/sample-poster.pdf`](docs/sample-poster.pdf); the showcase and `/proof` show finished history.
+**If something fails:** type the tab's code; print [`docs/sample-poster.pdf`](docs/sample-poster.pdf) (its QR codes open the live site); the showcase and `/proof` show finished history.
 
 **After a testnet reset:** `npm run contracts:build && npm run deploy:testnet` redeploys and re-seeds, rewriting `app/src/config/testnet.json`.
 
