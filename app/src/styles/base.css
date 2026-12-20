@@ -1,0 +1,108 @@
+/* Base, shared controls and the 8-column sheet. Values come from tokens.css only, plus the two fixed colors below. */
+
+:root {
+  /* Fixed colors outside the tokens: print-safe grey for secondary text on paper
+     (5.1:1 on white, a tint of the same black), and the camera viewport's chrome. */
+  --paper-grey: #6E6E6E;
+  --camera-chrome: #1E1F24;
+  --camera-ink: #F4F4F4;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-text);
+  font-stretch: var(--text-stretch);
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, h4, h5, p, ol, ul, dl, dd, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+::selection { background: var(--color-accent); color: var(--color-on-accent); }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+input, textarea { caret-color: var(--color-accent); }
+html { scrollbar-color: var(--color-border) var(--color-bg); }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fig, .num { font-variant-numeric: tabular-nums lining-nums; }
+.mono { font-family: var(--font-mono); font-size: 0.86em; letter-spacing: 0; }
+.skip { position: absolute; left: var(--space-4); top: -100px; z-index: 100; background: var(--color-accent); color: var(--color-on-accent); padding: var(--space-2) var(--space-4); }
+.skip:focus { top: var(--space-4); }
+/* ---------- shared controls ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-height: 48px; padding: 0 var(--space-5);
+  font-family: var(--font-text); font-weight: 700; font-size: var(--text-md); line-height: 1;
+  text-decoration: none; border: var(--border-width) solid var(--color-accent); border-radius: var(--radius-control);
+  background: transparent; color: var(--color-accent);
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+.btn--primary { background: var(--color-accent); color: var(--color-on-accent); }
+.btn--primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn--secondary:hover { background: var(--color-surface-2); }
+.btn--hero { min-height: 56px; padding: 0 var(--space-6); font-size: var(--text-lg); }
+.btn--big { min-height: 60px; font-size: var(--text-lg); width: 100%; }
+.btn[disabled], .btn[aria-disabled="true"] { background: transparent; color: var(--color-text-muted); border-color: var(--color-disabled); cursor: not-allowed; }
+.btn--primary[disabled] { background: var(--color-disabled); color: var(--color-text-muted); border-color: var(--color-disabled); }
+.link-verb { font-weight: 700; color: var(--color-text); }
+/* A link-verb that acts in place (a button) reads like the text links around it. */
+button.link-verb { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--color-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; cursor: pointer; justify-self: start; }
+button.link-verb:hover { text-decoration-thickness: 2px; }
+.txlink { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--color-text); }
+.txlink::after { content: " ↗"; }
+.field { display: grid; gap: var(--space-1); }
+.field label, .field legend { font-weight: 600; font-size: var(--text-sm); }
+.field .hint { font-size: var(--text-xs); color: var(--color-text-muted); }
+.input {
+  width: 100%; min-height: 48px; padding: 0 var(--space-3);
+  background: var(--color-surface); border: var(--border-width) solid var(--color-border); border-radius: var(--radius-control);
+  font-size: var(--text-md);
+}
+.input:focus-visible { outline-offset: 0; }
+.input[aria-invalid="true"] { border-color: var(--color-danger); }
+.err { color: var(--color-danger); font-size: var(--text-sm); font-weight: 600; }
+.muted { color: var(--color-text-muted); }
+.progress { height: 3px; background: var(--color-surface-2); position: relative; overflow: hidden; }
+.progress::after { content: ""; position: absolute; inset: 0 60% 0 0; background: var(--color-accent); animation: progress 1.4s var(--ease-in-out) infinite; }
+@keyframes progress { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.skel { background: var(--color-surface-2); color: transparent; }
+/* ---------- the sheet: 64 slots, 8 columns, as on the poster ---------- */
+.sheet { --cols: 8; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); position: relative; }
+.slot { position: relative; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; border: 0; padding: 0; margin: 0; text-align: left; background: none; font: inherit; color: inherit; }
+button.slot { cursor: pointer; }
+.slot-n { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); line-height: 1; font-variant-numeric: tabular-nums; }
+.slot-who, .slot-day, .slot-code { font-size: var(--text-xs); line-height: 1.25; }
+.slot-code { font-family: var(--font-mono); }
+.slot-qr svg { width: 100%; height: auto; }
+/* ==========================================================================
+   THE WALL: one square per meal, colored by its funding
+   ========================================================================== */
+[data-fund="0"] { --fund: var(--fund-0); }
+[data-fund="1"] { --fund: var(--fund-1); }
+[data-fund="2"] { --fund: var(--fund-2); }
+[data-fund="3"] { --fund: var(--fund-3); }
+[data-fund="4"] { --fund: var(--fund-4); }
+.sheet { gap: 4px; }
+.sheet .slot { aspect-ratio: 1; padding: 6px; background: transparent; color: var(--color-text-muted); }
+.sheet .slot--open { background: var(--color-surface-2); }
+.sheet .slot--funded { background: var(--fund, var(--fund-1)); color: var(--color-text); box-shadow: none; }
+.sheet .slot--yours { box-shadow: inset 0 0 0 4px var(--color-text); }
+.sheet .slot--redeemed { box-shadow: none; color: var(--color-text-muted); }
+.sheet .slot--moved { box-shadow: inset 0 0 0 2px var(--color-slot-line); background: repeating-linear-gradient(135deg, var(--color-surface-2) 0 4px, transparent 4px 8px); }
+.sheet .slot--open .slot-n { font-weight: 600; font-stretch: 100%; }
+.sheet .slot-n { font-size: var(--text-sm); }
+.sheet .slot-tag { font-size: var(--text-xs); font-weight: 800; }
+.sheet .slot--just::before {
+  content: ""; position: absolute; inset: 0; background: var(--fund, var(--fund-1));
+  animation: b-lift var(--duration-slow) var(--ease-out) forwards;
+}
+@keyframes b-lift { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-8px) scale(0.96); } }

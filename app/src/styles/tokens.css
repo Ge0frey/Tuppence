@@ -1,0 +1,79 @@
+/* Design tokens. Copied verbatim from the approved design system: change none of these values here. */
+:root {
+  /* primitives: the wall, the ink, and paper for printing */
+  --white: #FFFFFF;
+  --print-black: #111111;
+
+  /* funding colors: data, never chrome. One per funding, in order of arrival */
+  --fund-0: #FF5E3A;
+  --fund-1: #FFD23F;
+  --fund-2: #B49BFF;
+  --fund-3: #3DDC97;
+  --fund-4: #FF7AB6;
+
+  /* color roles */
+  --color-bg: #FAFAF7;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F0EFEA;
+  --color-text: #141414;
+  --color-text-muted: #5A5A55;
+  --color-border: #141414;
+  --color-accent: #141414;
+  --color-accent-hover: #333333;
+  --color-on-accent: #FFFFFF;
+  --color-on-accent-muted: #D6D6D0;
+  --color-focus: #141414;
+  --color-success: #141414;
+  --color-on-success: #FFFFFF;
+  --color-danger: #C0271C;
+  --color-on-danger: #FFFFFF;
+  --color-warning: #8A5A00;
+  --color-slot-line: #7D7D76;
+  --color-disabled: #C9C9C2;
+
+  /* type */
+  --font-display: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+  --font-text: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, Menlo, monospace;
+  --display-stretch: 75%;
+  --display-weight: 800;
+  --text-stretch: 100%;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 2rem;
+  --text-2xl: 3.25rem;
+  --text-3xl: 5rem;
+  --text-4xl: 11rem;
+  --leading-tight: 0.9;
+  --leading-snug: 1.2;
+  --leading-body: 1.5;
+  --tracking-display: -0.01em;
+  --tracking-text: 0em;
+
+  /* space, 4 px base */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 112px;
+  --space-10: 128px;
+
+  /* shape */
+  --radius-control: 0px;
+  --radius-panel: 0px;
+  --border-width: 1px;
+  --shadow-none: none;
+
+  /* motion */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 260ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+}
