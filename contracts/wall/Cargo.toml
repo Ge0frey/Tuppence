@@ -1,0 +1,21 @@
+[package]
+name = "wall"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[features]
+# Builds the same wall code reporting version 2, used to prove a fleet upgrade.
+fleet-v2 = []
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+demo_token = { path = "../demo_token" }
