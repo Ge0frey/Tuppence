@@ -1,0 +1,27 @@
+{
+  "name": "tuppence",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "app",
+    "scripts"
+  ],
+  "scripts": {
+    "demo": "npm run dev -w app",
+    "build": "npm run build -w app",
+    "typecheck": "npm run typecheck -w app && npm run typecheck -w scripts",
+    "test": "npm run test -w app",
+    "test:e2e": "npm run e2e -w app",
+    "contracts:build": "stellar contract build --manifest-path contracts/wall/Cargo.toml --features fleet-v2 --out-dir contracts/target/fleet-v2/wasm32v1-none/release && stellar contract build --manifest-path contracts/Cargo.toml",
+    "test:contracts": "npm run contracts:build && cargo test --manifest-path contracts/Cargo.toml",
+    "fleet-proof": "node scripts/fleet-proof.ts",
+    "contracts:clients": "node scripts/gen-clients.ts",
+    "deploy:testnet": "node scripts/deploy-testnet.ts",
+    "ttl:check": "node scripts/ttl-check.ts",
+    "usdc-wall": "node scripts/usdc-wall.ts"
+  }
+}
