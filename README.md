@@ -1,3 +1,5 @@
+![Tuppence: prepaid meals as paper tabs](docs/brand/readme-banner.png)
+
 # Tuppence
 
 A pay-it-forward meal wall as a printed poster of tear-off tabs: the vendor's scan redeems each tab on Stellar, and the donor, anywhere, sees that slot go blank.
