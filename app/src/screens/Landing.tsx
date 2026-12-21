@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { Link } from "../components/Link";
+import { Logo } from "../components/Logo";
 import { Progress } from "../components/Progress";
 import { Sheet } from "../components/Sheet";
 import { WallStrip } from "../components/WallStrip";
@@ -27,7 +28,7 @@ export function Landing() {
     <div className="b">
       <a className="skip" href="#main">Skip to content</a>
       <header className="b-nav">
-        <Link className="b-wordmark" href="/">Tuppence</Link>
+        <Link className="b-wordmark" href="/"><Logo variant="notice" /></Link>
         <Link className="b-nav-link" href="/proof">Proof</Link>
       </header>
       <main id="main">
