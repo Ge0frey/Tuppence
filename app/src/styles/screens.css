@@ -5,7 +5,8 @@
 .app { min-height: 100%; display: flex; flex-direction: column; }
 .topbar { display: flex; align-items: center; gap: var(--space-5); padding: var(--space-4) var(--space-6); }
 .topbar--phone { padding: var(--space-3) var(--space-5); position: sticky; top: 0; z-index: 2; background: var(--color-bg); }
-.wordmark { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: var(--text-lg); line-height: 1; letter-spacing: -0.01em; display: inline-flex; }
+.wordmark { display: inline-flex; color: var(--color-text); text-decoration: none; }
+.wordmark img { display: block; height: 26px; width: auto; } /* the logo-brand stamp and name */
 .topbar-nav { display: flex; gap: var(--space-5); font-size: var(--text-sm); font-weight: 600; }
 .topbar-nav a { text-decoration: none; }
 .topbar-nav a:hover { text-decoration: underline; }
@@ -220,7 +221,6 @@
 .topbar-tabs { display: flex; gap: var(--space-5); font-weight: 800; font-family: var(--font-display); font-stretch: var(--display-stretch); font-size: var(--text-lg); }
 .topbar-tabs a { text-decoration: none; }
 .topbar-tabs a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.wordmark { font-size: 1.6rem; }
 .donor { grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); grid-template-areas: "sheet fund" "activity fund"; padding-top: var(--space-3); }
 .donor-grid { max-width: 980px; }
 .donor-grid .slot-n { font-size: var(--text-sm); font-stretch: 100%; }

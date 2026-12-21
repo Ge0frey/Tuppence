@@ -1,12 +1,13 @@
 /* The landing page (/): one tab fills the screen, then the wall zooms out. */
-.b-nav { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: var(--space-5) var(--space-6); }
-.b-wordmark { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 800; font-size: 2rem; line-height: 1; text-decoration: none; }
+.b-nav { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; justify-content: space-between; align-items: flex-start; padding: var(--space-5) var(--space-6); --notice-w: 128px; }
+.b-wordmark { display: block; color: var(--color-text); text-decoration: none; }
+.b-wordmark img { display: block; width: var(--notice-w); height: auto; } /* the logo-brand notice: its word matches the old 2rem wordmark */
 .b-hero { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .b-tab { background: var(--fund); color: var(--color-text); padding: 112px var(--space-6) var(--space-7); display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
 .b-tab-id { position: absolute; right: var(--space-6); bottom: var(--space-7); display: flex; align-items: flex-end; gap: var(--space-4); font-size: var(--text-sm); font-weight: 600; line-height: 1.35; text-align: right; }
 .b-tab-qr { width: 96px; display: block; order: 2; }
 .b-lede { margin-top: var(--space-3); font-size: var(--text-md); color: var(--color-text-muted); max-width: 44ch; }
-.b-nav-link { font-weight: 700; }
+.b-nav-link { font-weight: 700; line-height: calc(var(--notice-w) * 0.3201); } /* centred on the notice's black band (213 of 665.34 units), not on its strips */
 .b-tab-note { font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 800; font-size: clamp(4rem, 13.5vw, var(--text-4xl)); line-height: var(--leading-tight); letter-spacing: var(--tracking-display); padding-bottom: 0.06em; text-wrap: balance; }
 .b-tab-who { margin-top: var(--space-4); font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: 800; font-size: var(--text-xl); }
 .b-hero-strip { background: var(--color-surface); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; padding: var(--space-6) var(--space-6) var(--space-7); }
