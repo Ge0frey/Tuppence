@@ -331,7 +331,8 @@ function ScannersSection({ wall, scanners, kp, onDone }: { wall: string; scanner
     setPair({ state: "working", step: "Creating the scanner key…" });
     try {
       const scanner = Keypair.random();
-      await createAccountFrom(kp, scanner.publicKey(), "20");
+      // A wall's first redemption also stores the vendor's token balance, which costs more while rent is high.
+      await createAccountFrom(kp, scanner.publicKey(), "300");
       setPair({ state: "working", step: "Registering it on the wall…" });
       const { hash } = await sendTx(wallAt(wall, kp).add_scanner({ scanner: scanner.publicKey() }), "wall");
       setPair({ state: "shown", url: pairingUrl(config.publicBaseUrl, wall, scanner), scanner: scanner.publicKey(), hash });

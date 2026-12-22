@@ -5,7 +5,7 @@ import { PendingTx } from "../components/PendingTx";
 import { Progress } from "../components/Progress";
 import { TopBar } from "../components/TopBar";
 import { TxLink } from "../components/TxLink";
-import { read, sendTx, wallAt } from "../lib/chain";
+import { prepare, read, sendTx, wallAt } from "../lib/chain";
 import { ContractError, messageFor, WALL } from "../lib/errors";
 import type { CameraState } from "../lib/camera";
 import { loadScanner, vendorSigner } from "../lib/keys";
@@ -129,7 +129,7 @@ export function Scanner({ wall }: { wall: string }) {
       const slot = p.slots[tab.slot - 1];
       const why = refusal(slot, fresh);
       if (!why && signer) {
-        const call = wallAt(wall, signer).redeem({ by: signer.publicKey(), poster: tab.poster, slot: tab.slot - 1 });
+        const call = prepare(wallAt(wall, signer).redeem({ by: signer.publicKey(), poster: tab.poster, slot: tab.slot - 1 }));
         call.catch(() => undefined); // a failed simulation is reported when Redeem is tapped
         prepared.current = { key: `${tab.poster}/${tab.slot}`, at: Date.now(), call };
       }
