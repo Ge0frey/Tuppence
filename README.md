@@ -99,7 +99,7 @@ Phone cameras need HTTPS, so on a phone use https://tuppenceapp.pages.dev; on a 
 
 ## Tests
 ```bash
-npm test                 # 40 unit tests: tab codes, PDF QR decoding, scanning, pot, wallets
+npm test                 # 43 unit tests: tab codes, PDF QR decoding, scanning, pot, wallets, high fees
 npm run test:contracts   # 33 contract tests, including a randomized invariant (needs Rust)
 npm run test:e2e         # 8 Playwright tests on testnet: J1–J3, states, own wallet, reload, double tap
 ```
