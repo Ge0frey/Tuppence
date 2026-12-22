@@ -2,11 +2,11 @@
 // answers the page's window messages the way the extension does and signs with a test
 // key held in the test process. The app's wallet code (Stellar Wallets Kit and
 // @stellar/freighter-api) runs unchanged.
-import { Keypair, TransactionBuilder } from "@stellar/stellar-sdk";
+import { FeeBumpTransaction, Keypair, TransactionBuilder } from "@stellar/stellar-sdk";
 import type { BrowserContext } from "@playwright/test";
 
 export interface StandIn {
-  /** Transactions signed so far. */
+  /** Calls signed so far; the fee bump around a call, needed when testnet's fees are high, isn't counted. */
   signed: number;
   /** While true, the next signing request is declined, as a person would decline it. */
   decline: boolean;
@@ -19,7 +19,7 @@ export async function installWalletStandIn(ctx: BrowserContext, kp: Keypair, pas
     if (asked && asked !== passphrase) return { apiError: { code: -3, message: "network mismatch" } };
     const tx = TransactionBuilder.fromXDR(xdr, passphrase);
     tx.sign(kp);
-    state.signed++;
+    if (!(tx instanceof FeeBumpTransaction)) state.signed++;
     return { signedTransaction: tx.toXDR(), signerAddress: kp.publicKey() };
   });
   await ctx.addInitScript(
