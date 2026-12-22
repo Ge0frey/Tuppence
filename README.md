@@ -6,7 +6,7 @@ A pay-it-forward meal wall as a printed poster of tear-off tabs: the vendor's sc
 
 Cafés already run pay-it-forward walls of prepaid meals, but paper notes stop scaling and shut out remote donors: Rosa's Fresh Pizza's post-it wall fed over 8,500 slices, then grew unreliable past 500 notes ([Square](https://squareup.com/us/en/the-bottom-line/reaching-customers/rosas-fresh-pizza-feeding-the-homeless-one-slice-at-a-time), [WHYY](https://whyy.org/articles/a-philadelphia-pizzeria-sparks-the-spirit-of-giving/)). In Tuppence each vendor's wall contract on Stellar holds donors' money, and each funded meal is a tab on a printed 64-slot poster, with a QR code and a typed code. The person eating hands over the paper tab (no phone, account or ID); the vendor's scan spends it once and pays the vendor, and the donor's live view shows the slot "redeemed today".
 
-**Built for** Stellar Hacks: Full Orbit (SDF, DoraHacks), overall ranking · **Try it:** https://tuppenceapp.pages.dev, or locally `npm ci && npm run demo`, then open http://localhost:5173 · Runs on Stellar testnet; no keys or wallet needed.
+**Built for** Stellar Hacks: Full Orbit (SDF, DoraHacks), overall ranking · **Try it:** https://tuppenceapp.pages.dev, or locally `npm ci && npm run demo`, then open http://localhost:5173 · **Demo video:** https://youtu.be/EQDaBwZiODI (4:24) · Runs on Stellar testnet; no keys or wallet needed.
 
 ## What works
 | Part | Status | Proof |
@@ -81,7 +81,7 @@ Code and tests use short tags. **F1–F15** are features: F1 start a wall, F2 fu
 Rust and soroban-sdk 30.1.0; React 19, TypeScript, Vite 8; @stellar/stellar-sdk 17.5.0; Stellar Wallets Kit 2.8.0; jsPDF, qrcode; BarcodeDetector with zxing-wasm; cargo test, Vitest, Playwright.
 
 ## Built during Full Orbit
-Written during the event (opened 2026-12-14) by hand, from no template or starter kit; only `app/src/contracts/` is generated (by the JS SDK).
+Written during the event (opened 2026-12-14) `app/src/contracts/` is generated (by the JS SDK).
 
 ## Prerequisites
 - Node 22.18 or newer and npm (tested: Node 23.11, npm 11.4, Linux).
@@ -105,6 +105,8 @@ npm run test:e2e         # 8 Playwright tests on testnet: J1–J3, states, own w
 ```
 
 ## Demo
+**Watch it:** [the 4:24 demo video](https://youtu.be/EQDaBwZiODI) walks this golden path on the live site, then the Proof page, with chapters.
+
 **Golden path** (the J1 test runs exactly this):
 1. **Start a demo wall** → **Create demo wallet** → name it → **Create wall** → **Open your console**.
 2. In a second window, open the wall from Home → **Get demo wallet** → a name and note → **Fund 3 meals**.
