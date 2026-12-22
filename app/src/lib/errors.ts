@@ -14,6 +14,14 @@ export class ContractError extends Error {
   }
 }
 
+/** The wallet can't cover a call's fee while testnet's storage rent is high. Amounts in stroops. */
+export class HighFees extends Error {
+  constructor(needed: bigint, has: bigint) {
+    const xlm = (v: bigint) => (v / 10_000_000n).toLocaleString("en-US");
+    super(`Testnet’s storage fees are unusually high right now: this needs about ${xlm(needed)} test XLM, and this wallet has ${xlm(has)}. The showcase wall still shows a finished history.`);
+  }
+}
+
 export const WALL = {
   NotAuthorized: 1,
   BadPoster: 2,
@@ -59,7 +67,7 @@ export function contractCode(e: unknown): number | null {
 }
 
 export function messageFor(e: unknown, source: Source = "wall"): string {
-  if (e instanceof WalletRefused) return e.message;
+  if (e instanceof WalletRefused || e instanceof HighFees) return e.message;
   if (e instanceof ContractError) {
     const table = e.source === "wall" ? WALL_TEXT : e.source === "factory" ? FACTORY_TEXT : TOKEN_TEXT;
     return table[e.code] ?? `The contract refused it (error ${e.code}).`;

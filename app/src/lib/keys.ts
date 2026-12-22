@@ -8,6 +8,8 @@ import { loadOwnWallet } from "./ownWallet";
 import type { Signer } from "./signer";
 
 export type Role = "vendor" | "donor";
+/** What a browser's first wallet (10,000 XLM from Friendbot) gives its second: enough for several calls when storage rent is high. */
+const SECOND_WALLET_XLM = 4_000n;
 const storageKey = (role: Role) => `tuppence.${role}.secret`;
 
 export function loadKey(role: Role): Keypair | null {
@@ -78,8 +80,8 @@ export async function ensureWallet(role: Role): Promise<Signer> {
   }
   const other = loadKey(role === "vendor" ? "donor" : "vendor");
   const otherBalance = other ? await xlmBalance(other.publicKey()) : null;
-  if (other && otherBalance !== null && otherBalance > 150n * 10_000_000n) {
-    await createAccountFrom(other, kp.publicKey());
+  if (other && otherBalance !== null && otherBalance > (SECOND_WALLET_XLM + 1_000n) * 10_000_000n) {
+    await createAccountFrom(other, kp.publicKey(), SECOND_WALLET_XLM.toString());
   } else {
     await friendbot(kp.publicKey());
   }

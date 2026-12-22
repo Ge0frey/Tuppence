@@ -1,15 +1,16 @@
 // Testnet access for the screens: typed contract clients, read calls with a
 // timeout, and transactions that report their hash as soon as they're sent,
 // so a slow confirmation can show "Still waiting" with a link.
-import { Keypair, Operation, rpc, TransactionBuilder, BASE_FEE, xdr } from "@stellar/stellar-sdk";
+import { Keypair, Operation, rpc, TransactionBuilder, BASE_FEE, xdr, type FeeBumpTransaction, type Transaction } from "@stellar/stellar-sdk";
 import { basicNodeSigner, type AssembledTransaction } from "@stellar/stellar-sdk/contract";
 import { config } from "../config";
 import { Client as WallClient } from "../contracts/wall";
 import { Client as FactoryClient } from "../contracts/wall_factory";
 import { Client as TokenClient } from "../contracts/demo_token";
-import { ContractError, contractCode, type Source } from "./errors";
+import { ContractError, contractCode, HighFees, type Source } from "./errors";
+import { feeBump, innerTransaction, needsFeeBump } from "./feeBump";
 import { clearPending, savePending } from "./pending";
-import { isWallet, type Signer } from "./signer";
+import { isWallet, WalletRefused, type Signer } from "./signer";
 
 export const server = new rpc.Server(config.rpcUrl);
 
@@ -25,7 +26,8 @@ function options(contractId: string, s?: Signer) {
     contractId,
     rpcUrl: config.rpcUrl,
     networkPassphrase: config.networkPassphrase,
-    ...(s ? signing(s) : {}),
+    // A signed call is simulated by `prepare`, which can handle a fee over the uint32 limit.
+    ...(s ? { ...signing(s), simulate: false } : {}),
   };
 }
 
@@ -118,19 +120,59 @@ async function sendSigned(tx: Parameters<typeof server.sendTransaction>[0], watc
   }
 }
 
+type Call<T> = AssembledTransaction<T>;
+
+/** The simulation, when its fee is more than a normal transaction can carry. */
+function overLimit<T>(at: Call<T>): rpc.Api.SimulateTransactionSuccessResponse | null {
+  const sim = at.simulation;
+  return sim && rpc.Api.isSimulationSuccess(sim) && needsFeeBump(sim.minResourceFee) ? sim : null;
+}
+
+/** Simulates a call made with a signer's client, once; `sendTx` does it too if the caller hasn't. */
+export async function prepare<T>(call: Promise<Call<T>>): Promise<Call<T>> {
+  const at = await call;
+  if (at.simulation) return at;
+  try {
+    await at.simulate();
+  } catch (e) {
+    // The SDK keeps the simulation, then refuses to build a fee over the limit.
+    if (!overLimit(at)) throw e;
+  }
+  return at;
+}
+
+/** Signs a call as the inner part of a fee bump, then the fee bump: two signatures, one transaction sent. */
+async function signFeeBump<T>(at: Call<T>, sim: rpc.Api.SimulateTransactionSuccessResponse): Promise<FeeBumpTransaction> {
+  const { publicKey, signTransaction } = at.options;
+  if (!publicKey || typeof signTransaction !== "function") throw new Error("No signer for this transaction.");
+  const account = await withTimeout(server.getAccountEntry(publicKey), 10_000, "account");
+  if (BigInt(account.balance) < BigInt(sim.minResourceFee) + 10_000_000n) throw new HighFees(BigInt(sim.minResourceFee), BigInt(account.balance));
+  const passphrase = config.networkPassphrase;
+  const sign = async <X extends Transaction | FeeBumpTransaction>(tx: X) =>
+    TransactionBuilder.fromXDR((await signTransaction(tx.toXDR(), { networkPassphrase: passphrase, address: publicKey })).signedTxXdr, passphrase) as X;
+  const inner = await sign(innerTransaction(at.built as Transaction, sim, passphrase));
+  try {
+    return await sign(feeBump(inner, publicKey, passphrase));
+  } catch (e) {
+    if (!(e instanceof WalletRefused)) throw e;
+    throw new WalletRefused(`Testnet’s storage fees are unusually high, so your wallet has to approve this twice. ${e.message} You can use a demo wallet instead.`);
+  }
+}
+
 /** Signs and sends a contract call whose client holds the signer. */
-export async function sendTx<T>(call: Promise<AssembledTransaction<T>>, source: Source, watch: TxWatch = {}): Promise<{ result: T; hash: string }> {
-  const at = await withTimeout(call, 15_000, "simulation");
+export async function sendTx<T>(call: Promise<Call<T>>, source: Source, watch: TxWatch = {}): Promise<{ result: T; hash: string }> {
+  const at = await withTimeout(prepare(call), 15_000, "simulation");
   const failed = simulationFailure(at, source);
   if (failed) throw failed;
-  await at.sign();
-  const { hash, done } = await sendSigned(at.signed!, watch);
+  const heavy = overLimit(at);
+  if (!heavy) await at.sign();
+  const { hash, done } = await sendSigned(heavy ? await signFeeBump(at, heavy) : at.signed!, watch);
   const result = done.returnValue ? at.options.parseResultXdr(done.returnValue as xdr.ScVal) : (undefined as T);
   return { result, hash };
 }
 
 /** Creates a testnet account funded from an existing one (one Friendbot call per browser). */
-export async function createAccountFrom(funder: Signer, destination: string, startingBalance = "100", watch: TxWatch = {}): Promise<string> {
+export async function createAccountFrom(funder: Signer, destination: string, startingBalance: string, watch: TxWatch = {}): Promise<string> {
   const account = await withTimeout(server.getAccount(funder.publicKey()), 10_000, "account");
   const tx = new TransactionBuilder(account, { fee: BASE_FEE, networkPassphrase: config.networkPassphrase })
     .addOperation(Operation.createAccount({ destination, startingBalance }))
